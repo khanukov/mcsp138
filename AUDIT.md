@@ -1,6 +1,6 @@
-# Verification ledger · 0.4.0
+# Verification ledger · 0.4.1
 
-The claims below refer to the December 2026 preprint and its pinned Lean sources. This ledger supersedes the 0.3.0 snapshot. A theorem qualified as checked is about the indicated definitions, with the stated scope.
+The claims below refer to the December 2026 preprint and its pinned Lean sources. Version 0.4.1 updates attribution, licensing and citation metadata. The Lean sources and mathematical results are unchanged from 0.4.0. A theorem qualified as checked is about the indicated definitions, with the stated scope.
 
 | Preprint claim | Lean source | Checked result |
 |---|---|---|

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using this formalization."
+type: software
+title: "Lean 4 formalization of proper one-pass search-MCSP with a linear number of circuit selections"
+authors:
+  - family-names: Khanukov
+    given-names: Dmitry
+version: "0.4.1"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/khanukov/mcsp138"
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Proper one-pass search-MCSP with a linear number of circuit selections"
+  authors:
+    - family-names: Khanukov
+      given-names: Dmitry
+  year: 2026
+  date-published: "2026-12-14"
+  version: "0.4.1"
+  license: CC-BY-4.0
+  url: "https://github.com/khanukov/mcsp138/blob/main/paper.pdf"
+  notes: "Preprint, version 0.4.1."

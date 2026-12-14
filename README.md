@@ -1,6 +1,8 @@
 # Proper one-pass search-MCSP with a linear number of circuit selections
 
-**Preprint 0.4.0** · [Paper](paper.pdf) · [Typst source](paper.typ) · [Verification ledger](AUDIT.md) · [Archival notes](ZENODO.md) · [Checks](https://github.com/khanukov/mcsp138/actions)
+**Dmitry Khanukov** · [Citation](CITATION.cff) · [Licenses](LICENSE.md)
+
+**Preprint 0.4.1** · [Paper](paper.pdf) · [Typst source](paper.typ) · [Verification ledger](AUDIT.md) · [Archival notes](ZENODO.md) · [Checks](https://github.com/khanukov/mcsp138/actions)
 
 Given a truth table in address order and a gate budget, find a circuit within the budget or certify that none exists. A single prefix-consistent circuit represents the history. At its first mistake, every surviving description lies on the same strict side of its truth table in lexicographic order. This observation lets a balanced pivot serve for an entire run of correct predictions.
 
@@ -13,7 +15,7 @@ For codes of length L, put B = 3L + 1. Each algorithm uses one fixed binary deci
 
 Each attempt consumes 3L + 1 fresh fair bits. The probability of TIMEOUT at 32B attempts is at most 1/3. A completed answer is exact. Malformed length, certified rejection and timeout are separate results.
 
-In the regime n ≥ 226 and s = 2^⌈√n⌉ every proper predictor has a realizable input forcing at least L/192 changes. For a randomized predictor there is a single fixed realizable input forcing at least L/384 expected changes. This lower bound concerns changes of prefix-consistent commitments. It gives no lower bound on oracle calls in general and implies no complexity-class separation.
+In the regime n ≥ 226 and s = 2^⌈√n⌉ every proper predictor has a realizable input forcing at least L/192 changes. For a randomized predictor there is a single fixed realizable input forcing at least L/384 expected changes. This lower bound concerns changes of prefix-consistent commitments. It gives no lower bound on oracle calls in general.
 
 ## Read the Lean proofs
 
@@ -38,4 +40,12 @@ The script checks the imported snapshot, builds the Lean project, checks transit
 
 To rebuild the preprint, run `python3 -m pip install typst==0.15.2` and `python3 build_paper.py`. The document date is fixed. Different fonts may change rendering.
 
-The project is led by Dmitry Khanukov. Mathematical reconstruction, implementation and drafting used AI assistance. The work has not undergone independent peer review.
+## Citation and licenses
+
+Dmitry Khanukov (2026). *Proper one-pass search-MCSP with a linear number of circuit selections*. Preprint, version 0.4.1. [PDF](paper.pdf) · [Citation metadata](CITATION.cff).
+
+The [preprint and its Typst source](LICENSES/CC-BY-4.0.txt) are licensed under CC BY 4.0. The [original code](LICENSES/MIT.txt) is licensed under MIT. The [imported p-np2 sources](vendor/pnp2/LICENSE) retain Apache 2.0. See [license scope](LICENSE.md).
+
+## Acknowledgments
+
+The author used Astra 6.3 for assistance with mathematical development, Lean formalization, drafting and checking. The work has not undergone independent peer review.

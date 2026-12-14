@@ -3,21 +3,23 @@
     #set text(size: 8pt, fill: rgb("#405969"))
     MCSP-138 #h(1fr) Proper one-pass search-MCSP #line(length: 100%,stroke: .4pt + rgb("#bbcccf"))
   ], footer: context [#set text(size: 8.5pt,fill: rgb("#405969"))
-    Preprint 0.4.0 · 14 December 2026 #h(1fr) #counter(page).display("1 / 1",both:true)])
+    Preprint 0.4.1 · 14 December 2026 #h(1fr) #counter(page).display("1 / 1",both:true)])
 #set text(size: 10.9pt, lang: "en")
 #set par(justify: true, leading: .63em)
 #set heading(numbering: "1.")
 #show heading: set text(fill: rgb("#16465d"))
 #show link: set text(fill: rgb("#106688"))
 #let title = "Proper one-pass search-MCSP with a linear number of circuit selections"
-#set document(title:title, date:datetime(year:2026,month:12,day:14))
+#let author = "Dmitry Khanukov"
+#set document(title:title, author:author, date:datetime(year:2026,month:12,day:14))
 #align(center)[
   #text(size: 9pt,tracking: 1.4pt,fill: rgb("#106688"))[COMPUTATIONAL COMPLEXITY  /  PREPRINT]
   #v(7pt)
   #text(size: 20pt,weight:"bold")[Proper one-pass search-MCSP with a linear number of circuit selections]
   #v(5pt)
-  Research project led by Dmitry Khanukov \
-  #text(size: 9.5pt)[14 December 2026 · Version 0.4.0 · #link("https://github.com/khanukov/mcsp138")[github.com/khanukov/mcsp138]]
+  #text(size: 12pt)[#author] \
+  #text(size: 9.5pt)[14 December 2026 · Version 0.4.1 · #link("https://github.com/khanukov/mcsp138")[github.com/khanukov/mcsp138]] \
+  #text(size: 9pt)[© 2026 #author · #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0]]
 ]
 #v(6pt)
 *Abstract.* Given a truth table in address order, search-MCSP asks for a bounded circuit that computes it, if one exists. We retain one genuine circuit throughout each prediction phase. Ordering codes by their truth tables makes every first error eliminate one side of a pivot. For descriptions of length $L$, this gives at most $3L+1$ deterministic selections with $O(L^2)$ level-three decision queries. A nested Toeplitz hash gives a Las Vegas algorithm using expected $O(L^2)$ level-two queries. We prove a matching order bound on changes for predictors committed to prefix consistency in a subexponential regime. Lean verifies the streaming algorithms, fixed binary queries, query tape, almost-sure termination, expected costs and change lower bound. The time and space analysis for a single work tape is given on paper.
@@ -213,7 +215,7 @@ McKay, Murray and Williams [1, Algorithm 1 and Theorem 4.1] already retain a pro
 
 The relaxed comparison guesses any bounded code, universally checks the old prefix and directly checks the stored block. Prefix fixing gives its decision cost. Thus the oracle level alone does not distinguish Section 4. The schedule advantage is asymptotic when $L b=o(N)$. The function-oracle implementation of [1] achieves linear ordinary time and $O(b)$ space and query length, and covers oracle circuits. Our bounds allow substantially larger queries and scratch. Theorem 2 is silent about the optimal number of oracle calls.
 
-The full-prefix rule also depends on every bit being labeled. For codes 00 and 11 and partial table ?1, filling the unknown bit with zero loses the witness 11. Our work tape with a pausable input differs from the one-tape lower-bound setting of [7]. No complexity-class separation follows.
+The full-prefix rule also depends on every bit being labeled. For codes 00 and 11 and partial table ?1, filling the unknown bit with zero loses the witness 11. Our work tape with a pausable input differs from the one-tape lower-bound setting of [7]. The change bound applies only to predictors that commit to a consistent circuit before each bit.
 
 #pagebreak()
 = Formal verification and reproducibility
@@ -239,7 +241,9 @@ The repository contains 54 local proof files and 13 imported Lean modules [8]. I
 
 The optional clocked circuit compiler [8] requires a machine implementing a matrix within a specified clock. The direct expressions avoid that premise. The identification of the fixed languages with the usual PH levels and the step-by-step time and space simulation of the entire algorithm on one work tape remain outside Lean. The code gives no efficient standalone solver for the two complete languages.
 
-*Provenance.* The MCSP-138 project note proposed the prefix pivot and independent isolation trials. This reconstruction uses nested hashing, a small-set cover and a restricted change lower bound. AI assistance was used in mathematical development, implementation, drafting and checking. The preprint has not undergone independent peer review.
+*Provenance.* The MCSP-138 project note proposed the prefix pivot and independent isolation trials. This reconstruction uses nested hashing, a small-set cover and a restricted change lower bound.
+
+*Acknowledgments.* The author used Astra 6.3 for assistance with mathematical development, Lean formalization, drafting and checking. The preprint has not undergone independent peer review.
 
 #pagebreak()
 = References
