@@ -15,7 +15,7 @@ for source in roots:
         sys.exit(f"update namespace handling for {source}")
     for line in txt.splitlines():
         if re.search(r'\b(?:theorem|lemma)\s',line) and not line.lstrip().startswith("--"):
-            match = re.match(r"^(?:theorem|lemma) ([\w']+)(?:\s|$)", line)
+            match = re.match(r"^(?:@\[simp\] )?(?:theorem|lemma) ([\w']+)(?:\s|$)", line)
             if not match:
                 sys.exit(f"unaudited declaration in {source}: {line}")
             names.append(namespaces[0] + "." + match[1])

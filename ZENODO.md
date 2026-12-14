@@ -1,20 +1,24 @@
-# Archival record for 0.3.0
+# Archival record for 0.4.0
 
-Suggested title — Proper one-pass search-MCSP with a linear number of circuit selections
+| Field | Value |
+|---|---|
+| Title | Proper one-pass search-MCSP with a linear number of circuit selections |
+| Type | Publication / Preprint |
+| Language | English |
+| Version | 0.4.0 |
+| Project lead | Dmitry Khanukov |
+| Related software | https://github.com/khanukov/mcsp138 |
+| Keywords | minimum circuit size problem, online prediction, streaming algorithms, polynomial hierarchy, isolation, formal verification, Lean 4 |
 
-Record type — Publication / Preprint. Language — English. Version — 0.3.0.
+## Description
 
-Description — A one-pass algorithm for exact search-MCSP maintains a single prefix-consistent circuit. Deterministic selection uses small-set certificates and randomized selection uses nested Toeplitz hashing. The accompanying Lean 4 project verifies code-level correctness, binary quantified predicates and their lengths, query counts, finite stopping estimates, limiting expectations, one-way length validation, and a matching order lower bound on changes for proper predictors. The clocked circuit compiler is verified. Instantiating the matrix machines, uniform production of complete-language queries and tape-level costs remain paper arguments. No complexity-class separation is claimed.
+A one-pass procedure for exact search-MCSP represents a prefix by a single consistent circuit. Lexicographic balance gives at most 3L+1 deterministic selections for L-bit descriptions. A Las Vegas alternative uses a single nested Toeplitz hash per attempt. Both have quadratic bounds in L on the total number of one-bit oracle calls, in expectation for Las Vegas. For proper prediction in a subexponential regime a matching order lower bound holds on circuit changes. The accompanying Lean 4 project checks the fixed binary query languages, serialization and channel costs, streaming correctness, almost-sure termination and expected costs under an independent product measure, and the change lower bound. The PH characterization and the full one-work-tape time and space analysis are given on paper. No complexity-class separation is claimed.
 
-Keywords — minimum circuit size problem, online prediction, streaming algorithms, polynomial hierarchy, isolation, formal verification, Lean 4.
+## Deposit checklist
 
-Project lead — Dmitry Khanukov. Final creator list and rights must be confirmed before a public deposit. The thirteen imported Lean modules from khanukov/p-np2 retain their Apache 2.0 license. No license for the new work or ORCID is inferred. There is no assigned DOI in this version.
+1. Confirm the final creator list, accountability for the manuscript and the rights for the new text and code. The current title page credits project leadership. Use only confirmed names, affiliations and identifiers. The thirteen imported Lean modules from khanukov/p-np2 retain Apache 2.0. Keep their LICENSE, README and SHA256SUMS with the deposit. No DOI has been assigned by this project.
+2. For the preprint record use MCSP-138-preprint-0.4.0.pdf, MCSP-138-source-0.4.0.zip and SHA256SUMS-0.4.0.txt. The archive contains the exact public revision, Lean sources, pinned manifest, paper source, verified PDF and reference run. Add the precise GitHub commit as a related URL. Use the actual date of publication.
+3. If a byline or rights change requires a file edit, rebuild the PDF, verify the sources and regenerate both archive and digests for the revised commit before uploading. Any reserved DOI must be taken from the deposit interface. It is optional to include it in the file itself.
+4. Review the record before publication. A distinct software deposit may be linked separately if desired. Avoid duplicate deposits for the same preprint.
 
-## Deposit preparation
-
-1. Confirm authorship, the rights attached to the paper and code, and the final title page. Rebuild the paper after edits. Run the full verifier.
-2. For a preprint record, upload MCSP-138-preprint-0.3.0.pdf, MCSP-138-source-0.3.0.zip and SHA256SUMS-0.3.0.txt. The snapshot includes the paper, source, proofs, upstream license and reference run. Record the exact commit as a related URL. Keep the actual publication date. Retain vendor/pnp2/LICENSE and vendor/pnp2/SHA256SUMS.
-3. If archiving a distinct software release, use the software record type and link the records. Avoid creating duplicate records for the same release. Review automatic metadata before issuing a release.
-4. Reserve a DOI only through the deposit interface. Include it only after reservation. If files change, regenerate their checksums. Review the visible record before publication.
-
-[Zenodo record guide](https://help.zenodo.org/docs/deposit/about-records/) · [Software metadata guide](https://help.zenodo.org/docs/vcs/describe-software/)
+[Record guide](https://help.zenodo.org/docs/deposit/about-records/) · [Software metadata guide](https://help.zenodo.org/docs/vcs/describe-software/)

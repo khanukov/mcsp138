@@ -42,7 +42,8 @@ def truth3 (a b c : ℕ) (G : DagCircuit (a+(b+c))) : Prop :=
   ∃ x : Bitstring a, ∀ y : Bitstring b, ∃ z : Bitstring c,
     eval G (Fin.append x (Fin.append y z)) = true
 
--- These are the explicit remaining machine obligations. In a uniform
+-- Optional route via Turing machines. The direct compiler in Fixed.lean
+-- bypasses these premises entirely. In a uniform
 -- reduction M and e must stay fixed across all instances p of each tag.
 open scoped Classical
 def Implements2 (q : Form2) := ∀ x y, DecidesWithin M
