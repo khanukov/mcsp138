@@ -1,3 +1,17 @@
+Complexity/DagBundleCompose.lean: OK
+Complexity/DagCompose.lean: OK
+Complexity/DagGadgets.lean: OK
+Complexity/Interfaces.lean: OK
+Complexity/PsubsetPpolyInternal/Bitstring.lean: OK
+Complexity/PsubsetPpolyInternal/ComplexityInterfaces.lean: OK
+Complexity/PsubsetPpolyInternal/TuringEncoding.lean: OK
+Complexity/Uniform/V1/CircuitEncoding.lean: OK
+Complexity/Uniform/V1/Machine.lean: OK
+Complexity/Uniform/V1/PolynomialTime.lean: OK
+Complexity/Uniform/V1/PpolyDAG.lean: OK
+Complexity/Uniform/V1/StepBundle.lean: OK
+Complexity/Uniform/V1/StepKernel.lean: OK
+LICENSE: OK
 Build completed successfully.
 'Median.asymmetric' depends on axioms: [propext]
 'Median.replacement' depends on axioms: [propext, Quot.sound]
@@ -33,10 +47,23 @@ Build completed successfully.
 'Median.Circuit.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Circuit.searchMCSP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Circuit.zeroError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Compiler.wireEval' depends on axioms: [propext, Quot.sound]
+'Median.Compiler.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Compiler.polySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Compiler.compiledEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Compiler.compile2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Compiler.compile3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.badHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.coverExists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.coverBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Encoding.binary2' depends on axioms: [propext]
+'Median.Encoding.binary3' depends on axioms: [propext]
+'Median.Forms.existenceSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Forms.extensionSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Forms.twoSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Forms.thresholdSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Forms.selectionSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.tupleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.overhead' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -52,6 +79,12 @@ Build completed successfully.
 'Median.Hash.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Input.drainSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Input.readSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Input.readBad' depends on axioms: [propext, Quot.sound]
+'Median.Input.wrongLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Input.onlineRefines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Input.streamSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.soloSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.perCode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -62,6 +95,16 @@ Build completed successfully.
 'Median.Hash.diesOut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.costMono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.meanLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.LowerBound.newest' depends on axioms: [propext, Quot.sound]
+'Median.LowerBound.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.LowerBound.strings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.LowerBound.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.LowerBound.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.LowerBound.atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.LowerBound.regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.LowerBound.detLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.LowerBound.fixedPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.LowerBound.randomLower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Circuit.roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Circuit.nonemptySpec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Circuit.base' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -81,6 +124,11 @@ Build completed successfully.
 'Median.Oracle.width' depends on axioms: [propext, Quot.sound]
 'Median.Oracle.oneSpec' depends on axioms: [propext, Quot.sound]
 'Median.Oracle.twoSpec' depends on axioms: [propext, Quot.sound]
+'Median.Packing.copyField' depends on axioms: [propext, Quot.sound]
+'Median.Packing.field' depends on axioms: [propext, Quot.sound]
+'Median.Packing.extendSlot' depends on axioms: [propext, Quot.sound]
+'Median.Packing.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Prenex.testSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.domainMem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.normalCover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.tensorDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -94,6 +142,10 @@ Build completed successfully.
 'Median.Circuit.selectSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Circuit.rebuildDSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Circuit.rebuildRSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Reduction.exactBinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Reduction.exactWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Reduction.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Reduction.toCircuit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Circuit.scanNone' depends on axioms: [propext, Quot.sound]
 'Median.Circuit.scanFirst' depends on axioms: [propext, Quot.sound]
 'Median.Circuit.scanRefines' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -114,6 +166,13 @@ Build completed successfully.
 'Median.Hash.viableMem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.boundedSide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.candidateSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Shatter.splitInj' depends on axioms: [propext, Quot.sound]
+'Median.Shatter.shatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Shatter.tenLinear' depends on axioms: [propext, Quot.sound]
+'Median.Shatter.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Shatter.params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Shatter.widthBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Shatter.fullPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.rankExists' depends on axioms: [propext, Quot.sound]
 'Median.Hash.existsFuel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.fuelBound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -131,12 +190,34 @@ Build completed successfully.
 'Median.Hash.deterministicEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.deterministicSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.randomizedSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Synthesis.treeEval' depends on axioms: [propext, Quot.sound]
+'Median.Synthesis.treeCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Synthesis.bankEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Synthesis.bankCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Synthesis.columnsEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Synthesis.columnsCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.lateStep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.splitTapes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.actualTimeout' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.actualCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Median.Hash.cappedSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 137 declarations in 20 Lean source files.
+'Median.Transfer.indexLt' depends on axioms: [propext, Quot.sound]
+'Median.Transfer.structureOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Transfer.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Transfer.nextVal' depends on axioms: [propext, Quot.sound]
+'Median.Transfer.lengthVal' depends on axioms: [propext, Quot.sound]
+'Median.Transfer.stable' depends on axioms: [propext, Quot.sound]
+'Median.Transfer.constVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Transfer.inputVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Transfer.gateVal' depends on axioms: [propext, Quot.sound]
+'Median.Transfer.evalAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.Transfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pnp3.Complexity.Uniform.V1.Circuit.runCircuit_accept_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pnp3.Complexity.Uniform.V1.Circuit.runCircuit_eval_of_decidesAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Pnp3.Complexity.Uniform.V1.Circuit.runCircuit_size_le_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 199 declarations in 31 local Lean files and 3 imported compiler theorems.
 stream cases 24024
 L 1 minimum central mass 5/8
 L 2 minimum central mass 5/8

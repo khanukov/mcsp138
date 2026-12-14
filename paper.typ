@@ -3,7 +3,7 @@
     #set text(size: 8pt, fill: rgb("#405969"))
     MCSP-138 #h(1fr) Proper one-pass search-MCSP #line(length: 100%,stroke: .4pt + rgb("#bbcccf"))
   ], footer: context [#set text(size: 8.5pt,fill: rgb("#405969"))
-    Preprint 0.2.0 · 14 December 2026 #h(1fr) #counter(page).display("1 / 1",both:true)])
+    Preprint 0.3.0 · 14 December 2026 #h(1fr) #counter(page).display("1 / 1",both:true)])
 #set text(size: 10.9pt, lang: "en")
 #set par(justify: true, leading: .63em)
 #set heading(numbering: "1.")
@@ -17,10 +17,10 @@
   #text(size: 20pt,weight:"bold")[Proper one-pass search-MCSP with a linear number of circuit selections]
   #v(5pt)
   Research project led by Dmitry Khanukov \
-  #text(size: 9.5pt)[14 December 2026 · Version 0.2.0 · #link("https://github.com/khanukov/mcsp138")[github.com/khanukov/mcsp138]]
+  #text(size: 9.5pt)[14 December 2026 · Version 0.3.0 · #link("https://github.com/khanukov/mcsp138")[github.com/khanukov/mcsp138]]
 ]
 #v(6pt)
-*Abstract.* Given a truth table in address order, search-MCSP asks for a bounded circuit that computes it, if one exists. We retain one genuine circuit throughout each prediction phase. Ordering codes by their truth tables makes every first error eliminate one side of a pivot. For descriptions of length $L$, this gives at most $3L+1$ deterministic selections with $O(L^2)$ level-three decision queries. A nested Toeplitz hash gives a Las Vegas algorithm using expected $O(L^2)$ level-two queries. We prove a matching order bound on changes for predictors committed to prefix consistency in a subexponential regime. Lean verifies the finite algorithms, quantified predicates, query counts and probabilistic limits. We give the machine-cost analysis and circuit synthesis argument separately.
+*Abstract.* Given a truth table in address order, search-MCSP asks for a bounded circuit that computes it, if one exists. We retain one genuine circuit throughout each prediction phase. Ordering codes by their truth tables makes every first error eliminate one side of a pivot. For descriptions of length $L$, this gives at most $3L+1$ deterministic selections with $O(L^2)$ level-three decision queries. A nested Toeplitz hash gives a Las Vegas algorithm using expected $O(L^2)$ level-two queries. We prove a matching order bound on changes for predictors committed to prefix consistency in a subexponential regime. Lean verifies the streaming algorithms, binary quantified predicates, query bounds, probabilistic limits and change lower bound. The uniform machine-cost analysis remains a paper proof.
 
 = Setting and contribution
 
@@ -125,25 +125,31 @@ Thus survival tends to zero, and the increasing truncated means converge to a va
 
 Use a one-way read-only input, a two-way work tape with a designated query region, and a one-bit answer register. The stream can pause while the oracle program runs. Query writing, arithmetic, candidate evaluation and reduction to the complete language count as ordinary work. Only the answer computation is free.
 
-A fixed tagged query specifies the parameters, optional previous circuit, discrepancy address and label, together with the relevant threshold, prefix or seed. Level two uses the nonemptiness, bucket and collision tests. Level three additionally uses the count and selection predicates of Section 3. A universal prefix check ranges over $0$ through $N$ with an extra unused address, encodable in $n+1$ bits. Invalid binary encodings of universally quantified indices are ignored and existential indices must be valid.
+A tagged instance records the parameters, previous circuit when present, discrepancy address and label, and a threshold, prefix or seed as needed. Nonemptiness, hashed prefix extension and collision use two quantifier blocks. The threshold test and balanced prefix extension use three. Decode an index in a range of cardinality $k$ by reading a sufficiently wide binary integer modulo $k$. A surjective decoder in either polarity preserves truth. In particular $n+1$ bits cover the universal addresses $0,…,N$, including the extra address.
 
-In the deterministic certificate $d=128L(L+1)$, each of $d+1$ seeds has $3d+1$ bits. A tuple has $d$ bits, and each component witness for a strict side takes at most $n+1$ bits. A list of $d+1$ tuples with their witnesses therefore uses at most $(d+1)(d+t(n+1))$ bits. The comparison integers have $O(t(L+1))$ bits. The verifier consists of bounded loops over these fields, circuit evaluations at individual addresses, binary arithmetic and binary matrix products. Each operation takes polynomial time and space in $n,s$. Exponentially many addresses are handled by quantification.
+Write $t=128(L+1)$, $d=t L$. In the cover test the first block consists of a branch bit, $d+2$ bits for the cut length, and $d+1$ seeds of $3d+1$ bits each. The challenge carries one empty-set test and $d+2$ rows. For a strict side each row occupies $d+t n$ bits, including first-difference witnesses. The reply carries two addresses and two indices with $d+1$ and $t$ bits. Padding unused fields lets both branches share one quantifier pattern. The selection predicate combines two such tests, the proposed code and one universal address. The exact block lengths are polynomial in $L,n$.
 
-A uniform reduction to quantified circuit truth unrolls the deterministic matrix verifier for a polynomial step bound, hardwiring the instance and exposing the quantified strings as input wires. Padding unused quantifier blocks and combining equal blocks preserves the level. This gives fixed complete languages with polynomial-length queries. On one tape, even repeated full scans of each polynomial-size local computation still cost polynomial time. There is no simulation that squares the full stream length.
+For reachable queries, the compared powers have $O(t(L+1))$ bits. Decoding fields, evaluating a code at an address, multiplying binary integers and computing the hash are polynomial-time operations on polynomial-size data. A fixed matrix verifier loops over polynomially many fields. Exponentially many addresses are handled by quantification.
 
-During ordinary prediction evaluate one circuit per bit. Deterministic updates have polynomial worst-case cost. Fresh attempts give a geometric bound on conditional expected update time for the randomized algorithm, without a worst-case bound. This yields the stated ordinary running time and scratch bounds. The promise of exact length can be checked by draining the input on early rejection and inspecting one extra bit at EOF. Malformed input is separate from logical rejection.
+Unroll the verifier for a polynomial clock and hardwire the instance, leaving the block bits free. Each time step updates a polynomial number of cells by fixed local rules. Iterating over times and positions writes the gate descriptions in polynomial time. This gives a reduction to quantified circuit truth at the same level. Repeated full scans of each local polynomial-size computation still cost polynomial time on a single work tape. No simulation of the entire input history is needed.
 
-*Scope of mechanization.* The Lean machine counts one bit per call to explicit quantified predicates. Its scan refinement reads successive addresses. The tape simulation, bit serialization, uniform reduction to a standard complete language and asymptotic costs in this section are mathematical arguments. A Lean theorem about one-bit predicate calls alone would not justify those costs.
+Prediction costs one circuit evaluation per bit. Combining this with the attempt bounds yields $N "poly"(n,s)$ ordinary work, in expectation in the randomized case, and polynomial scratch. On early rejection or timeout drain the expected suffix. Reject a missing bit or an extra bit as a length error.
+
+*Scope of mechanization.* Lean checks the one-way input including length errors, all five binary formulas and their block lengths. Given a clocked machine, it checks hardwiring, semantics and a polynomial gate bound [8]. The fixed machines for these matrices, uniform query generation and the work-tape costs above remain outside Lean.
 
 #pagebreak()
 = Optimality within a prediction model
-*Theorem 2.* Let $r=ceil(sqrt(n))$ and $s=2^r$. Require a predictor to commit to a valid prefix-consistent circuit before every next bit and to restore consistency after each error. Count changes of circuit, including proactive changes. On some realizable input every deterministic strategy makes $Omega(L)$ changes. For every randomized strategy satisfying the rule, some fixed realizable input requires $Omega(L)$ expected changes.
+*Theorem 2.* Let $n>=226$, $r=ceil(sqrt(n))$ and $s=2^r$. A predictor commits to a valid prefix-consistent code before each next bit of every realizable input. Count changes between consecutive commitments. For every deterministic predictor some realizable input forces at least $L/192$ changes. For every randomized predictor some fixed realizable input forces at least $L/384$ expected changes.
 
-*Proof.* For sufficiently large $r$ choose $q=floor(log_2(c s r))$ for a small fixed positive $c$. Put $H=2^q=Theta(s r)$, so $q<=n$ and $H<N$. Every labeling of the first $H$ addresses extends by repetition to an $n$-variable function depending only on the low $q$ bits. We give the elementary synthesis bound behind this step.
+*Proof.* Put $a=floor(log_2(floor(r/2)))$, $b=r-3$, $u=2^a$ and $H=2^(a+b)$. We have $r>=16$, $2r<=n<=r^2$, $8<=u<=r/2$ and $r<4u$. Thus $H<N$ and $s r<=32H$. Since $n<=r^2<=s$, the field width is at most $r+2$, giving $L<=6s r<=192H$.
 
-Split the $q$ variables into $a= floor(log_2(q/2))$ low variables and $q-a$ high variables. Generate all minterms of each group by successive conjunctions of literals, sharing prefixes. The cost is $O(2^a+2^(q-a)+q)$. Generate all functions of the low group as subset disjunctions of its minterms, removing one element of each nonempty subset to get its predecessor. This costs at most $2^(2^a)$ gates. For each high minterm conjoin it with the required low function and OR the results. The total is $O(2^q/q)$ since $q/4 < 2^a <= q/2$. As $q/r$ tends to one, choosing $c$ sufficiently small makes this at most $s$. The argument is a standard Shannon-Lupanov type construction.
+Every labeling of the first $H$ addresses is realizable. Split the low $a+b$ bits into groups of $a$ and $b$. Build all $2^u$ functions on the first group once, each with a multiplexer tree costing at most $5u$ gates including the constant leaves. A tree on the second group selects the desired precomputed output for each column, using at most $4 dot 2^b$ gates. The shared circuit fits because $10u<=2^u$ and
+$ 2^u (5u) + 4 dot 2^b <= 2^(2u)/2 + s/2 <= s. $
+Encoding each gate, wiring constants and zeroing unused slots gives a valid code with the specified first $H$ outputs.
 
-Choose the first $H$ labels uniformly and independently, then repeat. Even given all past labels and the predictor's private coins, each next fresh bit is fair. Each error forces a change before the following prediction. The expected number is at least $H/2$, so some fixed table attains this expectation over private coins. For deterministic strategies one may also choose each fresh label opposite to the prediction. Since $L=Theta(s r)$, the claim follows. This argument does not bound oracle calls, and does not cover algorithms that defer predictions or allow inconsistent hypotheses.
+At any history shorter than $H$, both continuations occur. The two child codes must disagree on the new bit. At least one differs from the parent, so a deterministic adversary forces $H$ changes. Summing over both branches at each node gives at least $H 2^(H-1)$ changes over the $2^H$ prefixes. The final change is counted because $H<N$.
+
+Fix a random tape to obtain a deterministic plan. Assume almost-sure consistency and measurable change counts. The count through $H$ is bounded by $H$, so we may integrate the finite sum. Some single prefix has expected cost at least $H/2$. Extend it by the circuit construction independently of the tape. This bounds changes of committed codes only. #h(1fr) $square$
 
 = Related work and scope
 McKay, Murray and Williams [1, Algorithm 1 and Theorem 4.1] already retain a proper prefix circuit. With block length $Theta(s log s)$ their procedure merges each next block with that circuit. On realizable inputs this schedule uses $Theta(N/(s log s))$ merges in our regime. A relaxed merge guesses any consistent bounded code, universally checks old addresses and directly checks the stored block. Thus level two alone is insufficient as a novelty claim. Our improvement concerns the number of selections relative to that schedule. Their function-oracle formulation gives linear time, shorter queries, less scratch and broader circuit coverage. We prove no separation against all merge algorithms.
@@ -153,7 +159,7 @@ Halving [2] controls errors by version-space mass. Here the ordered stream makes
 #pagebreak()
 = Formal verification and reproducibility
 
-The source tree contains 20 proof files and an axiom manifest. It uses Lean 4.19.0 with mathlib pinned by the Lake manifest. Run `bash verify.sh` in the repository root. The script builds the project, checks the axiom report and runs finite regression tests. The 137 audited declarations depend only on standard Lean foundations. The project uses classical choice to describe finite quantified predicates and ghost sets. The companion proofs establish the corresponding decision-query programs.
+The project contains 31 local proof files and 13 imported Lean modules [8]. It uses Lean 4.19.0 with mathlib pinned by the Lake manifest. Run `bash verify.sh` in the repository root. The script builds the project, checks the axiom report and runs finite regression tests. The audit checks 199 local declarations and three imported compiler theorems. The permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`. The project uses classical choice to describe finite quantified predicates and ghost sets. The companion proofs establish the corresponding decision-query programs.
 
 #table(columns:(1fr,1.7fr),stroke:.35pt+rgb("#a8babf"),inset:5pt,
   table.header([*Claim*],[*Selected Lean declarations*]),
@@ -164,8 +170,14 @@ The source tree contains 20 proof files and an axiom manifest. It uses Lean 4.19
   [Search correctness],[`simulate`, `detCorrect`, `randCorrect`],
   [Finite probability and limits],[`centralMass`, `actualCost`, `actualTimeout`, `diesOut`, `meanLimit`],
   [Calls and timeout],[`mainDet`, `mainRandom`, `timeoutMCSP`],
-  [Lower bound, tree identity only],[`fairTree`])
-The mean query bound and vanishing timeout probability are limits over uniform finite tapes. The code-level task is defined by the stated parser and evaluator. The general synthesis argument of Theorem 2, the correspondence with arbitrary external circuit encodings, malformed inputs and the machine interpretation in Section 5 have not been formalized. No theorem here resolves P versus NP.
+  [One-way input and length],[`readSpec`, `wrongLength`, `streamSpec`],
+  [Binary oracle formulas],[`testSpec`, `exactBinary`, `exactWidth`],
+  [Clocked compilation],[`deadline`, `polySize`, `toCircuit`],
+  [Shared circuit synthesis],[`columnsEval`, `columnsCost`, `transfer`, `fullPrefix`],
+  [Change lower bounds],[`detLower`, `fixedPrefix`, `randomLower`])
+The mean query bound and vanishing timeout probability are limits over uniform finite tapes. The code-level task is defined by the stated parser and evaluator. Theorem 2 uses that same format. For the randomized lower bound Lean integrates over an arbitrary probability space of plans. The target is fixed outside the integral.
+
+*Compiler contract.* For a machine with clock $m^e+e$ on the instance and the block bits together, the compiled circuit has size at most $m^E+E+2m$, where $E$ depends only on the machine and $e$. Theorem `toCircuit` requires a decision proof for the decoded matrix on every block assignment. The verified size bound alone gives no time bound on the program that writes the circuit. Section 5 gives the remaining arguments on paper. No theorem here resolves P versus NP.
 
 *Provenance.* The original MCSP-138 research note suggested a proper prefix pivot and independent isolation trials. The reconstruction uses nested hashing, a small-set cover and a restricted lower bound. AI assistance was used in mathematical development, implementation, drafting and checking. This preprint has not undergone external peer review.
 
@@ -178,3 +190,4 @@ The mean query bound and vanishing timeout probability are limits over uniform f
 + L. G. Valiant and V. V. Vazirani. NP is as easy as detecting unique solutions. Theoretical Computer Science 47, 85–93, 1986.
 + M. R. Jerrum, L. G. Valiant and V. V. Vazirani. Random generation of combinatorial structures from a uniform distribution. Theoretical Computer Science 43, 169–188, 1986.
 + M. Cheraghchi, S. Hirahara, D. Myrisiotis and Y. Yoshida. #link("https://doi.org/10.4230/LIPIcs.STACS.2021.23")[One-Tape Turing Machine and Branching Program Lower Bounds for MCSP]. STACS, 2021.
++ #link("https://github.com/khanukov/p-np2/tree/88f8c84eb0026a2f991640a7cc45c337ee2251c0/pnp3/Complexity")[khanukov/p-np2, pnp3/Complexity]. DAG composition, multiplexer gadgets and the Uniform V1 clocked compiler. Source revision `88f8c84e`. Apache License 2.0. Exact file hashes accompany the imported sources.

@@ -1,6 +1,6 @@
-# Verification ledger · 0.2.0
+# Verification ledger · 0.3.0
 
-The claims below refer to the December 2026 preprint and its pinned Lean sources. The 0.1.0 ledger has been superseded. A theorem qualified as checked is about the indicated definitions, with the stated scope.
+The claims below refer to the December 2026 preprint and its pinned Lean sources. This ledger supersedes the 0.2.0 snapshot. A theorem qualified as checked is about the indicated definitions, with the stated scope.
 
 | Preprint claim | Lean source | Checked result |
 |---|---|---|
@@ -16,14 +16,38 @@ The claims below refer to the December 2026 preprint and its pinned Lean sources
 | §§2–4 Query implementation | Selectors.lean, Queries.lean | candidateSpec, prefixSpec, pairSpec, depthSpec, sizeSpec, selectSpec, rebuildDSpec and rebuildRSpec. Counts include padded binary searches. |
 | §§2–4 Operational search | Stream.lean, Machine.lean | driveSound, deterministicEnds, roundTrip and simulate. Output is a code. Outer none is timeout, some none is logical rejection. |
 | §§2–4 Final results | Bounds.lean, Main.lean | mainDet, mainRandom, timeoutMCSP. Exactness, survival limit and expected query count concern the compact machine itself. |
-| §5 Tape implementation | Paper | Uniform polynomial matrix evaluation, serialization and compilation into complete PH languages, one-tape simulation, asymptotic time, scratch and length validation remain outside Lean. |
-| §6 Restricted lower bound | Median.lean | fairTree proves the full binary decision-tree mistake sum. The synthesis bound and its application to circuit classes remain on paper. |
+| §5 Ordered raw input | Input.lean | readSpec, readBad, wrongLength, onlineRefines and streamSpec. Reading the head and passing only the suffix yields the exact answer and call count for all valid lengths. The outermost none denotes a length error. |
+| §5 Binary quantifiers | Encoding.lean, Prenex.lean, Forms.lean, Reduction.lean | binary2, binary3, testSpec, exactBinary and exactWidth. Total surjections, the cover branch bit, both strict sides and all five request types have explicit binary blocks with exact lengths. |
+| §5 Clocked circuit construction | Compiler.lean, Reduction.lean | deadline and polySize hold for any clocked UniformTM. compile2, compile3 and toCircuit transfer matrix correctness to quantified circuit truth under the explicit Implements2 or Implements3 premise. |
+| §5 Uniform machine cost | Paper | Fixed matrix machines, encoding of instances, polynomial-time query writing, reductions to complete PH languages as string languages and one-work-tape time and space remain outside Lean. |
+| §6 Circuit synthesis | Synthesis.lean, Packing.lean, Transfer.lean, Shatter.lean | columnsEval, columnsCost, pack, transfer and fullPrefix construct a valid code for every prefix of length H with H < 2^n and L ≤ 192H in the stated regime. |
+| §6 Proper lower bound | LowerBound.lean | regime, newest, fork, average, opposite, fixedPrefix, detLower and randomLower. The exact floors, constants, valid inputs and expectation over a probability space of plans are checked. |
 
 Files in the table other than Median.lean are under Median/. The legacy list-based development in Median.lean supplies the prefix and lexicographic lemmas and a separate abstract search proof. The new development uses finite sets of actual code vectors. The formalization is semantic, with classical choice for finite sets and truth predicates. It does not extract an efficient solver from Lean.
 
 The deterministic cap is measured by a list of unit tokens. The randomized input consists of exactly the seed tapes used to define finite truncated averages. Unused suffixes are counted uniformly. The definition of almost-sure termination uses vanishing survival probabilities. No probability distribution on truth tables is assumed.
 
-The axiom inventory accepts propext, Classical.choice and Quot.sound only. No custom axioms or proof holes are allowed. Python tests are separate finite regression checks. This audit is internal, not a referee report.
+The inventory covers 199 local theorem and lemma declarations in 31 files and three upstream compiler theorems. It checks the transitive dependencies reported by Lean. The axiom inventory accepts propext, Classical.choice and Quot.sound only. No custom axioms or proof holes are allowed. Python tests are separate finite regression checks. This audit is internal, not a referee report.
+
+## What the compiler proves
+
+The [upstream source revision](vendor/pnp2/README.md) supplies acyclic circuits with shared gates, substitution, and a fixed finite-control machine with clock m^e + e. The compiler does not receive a decision proof as input. The hardwired instance occupies the first input positions. The rest are the quantified variables, in order. For total length m, `polySize` gives m^E + E + 2m with E fixed by the verifier and e. The extra term bounds substitution of the instance bits and input projections.
+
+| Request | Original predicate | Binary blocks | Matrix equivalence |
+|---|---|---|---|
+| Feasibility | nonemptyQ | ∃∀ | existenceSpec |
+| Hashed prefix | Q2prefix | ∃∀ | extensionSpec |
+| Bucket collision | Q2pair | ∃∀ | twoSpec |
+| Powered threshold | Q3size | ∃∀∃ | thresholdSpec |
+| Balanced prefix | Q3prefix | ∃∀∃ | selectionSpec |
+
+`exactWidth` counts the quantified variables. The instance itself is separate. A uniform complexity proof still needs one fixed verifier and exponent per tag, an encoding of reachable instances with parameter bounds, a proof of the corresponding `DecidesWithin` statements, and a timed algorithm for writing the output gates. Choosing a new machine for every instance would not establish that claim. No hypothesis of this kind enters `mainDet`, `mainRandom`, `streamSpec`, `exactBinary`, `detLower` or `randomLower`.
+
+## Why the lower bound applies
+
+The shared DAG computes every function of the low a bits once. The second multiplexer tree chooses one of these outputs using b further bits. `transfer` converts every in-budget DAG into the same parser and evaluator used by the upper bounds, including the constant-wire convention and padding. All H-bit labelings extend. There is a next prediction even after the H-th bit. The proof charges a change only between consecutive committed descriptions on a realizable history.
+
+For the randomized claim, fixing the coins gives a plan. Properness holds almost surely. The proof assumes measurable finite-prefix costs and derives integrability from their deterministic bound. A finite sum over prefixes commutes with integration. The resulting target code is outside the expectation. These quantifiers exclude choosing a target after seeing private randomness.
 
 ## Closest comparison
 
