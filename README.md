@@ -1,19 +1,31 @@
 # Proper one-pass search-MCSP with a linear number of circuit selections
 
-Research draft 0.1.0 · [Five-page manuscript](paper.pdf) · [Proof ledger and novelty audit](AUDIT.md)
+**Preprint 0.2.0** · [PDF](paper.pdf) · [Source](paper.typ) · [Verification ledger](AUDIT.md) · [Archival notes](ZENODO.md)
 
-For L-bit circuit descriptions, the proposed deterministic algorithm uses at most 3L+1 selections and O(L²) one-bit level-three PH queries. Nested isolation gives an expected O(L²) level-two variant. A matching order lower bound holds for changes by prefix-consistent predictors in the stated regime. This is a restricted oracle result. It gives no P versus NP conclusion.
+A bounded circuit matching the prefix can serve as both a predictor and a succinct record of all earlier bits. Ordering descriptions lexicographically by their truth tables lets us control the number of replacements. The randomized selector uses nested buckets of a single Toeplitz hash. The deterministic selector uses small-set covers and a powered gap test.
 
-## Reproduce
+For L-bit descriptions, set B = 3L + 1. In the formal one-bit query model:
 
-Use Lean 4.19.0 through elan and Python 3.10 or later. Run `bash verify.sh` in this directory. It builds the Lean library, checks the reported axioms of each theorem and runs finite tests. The proofs use only Std bundled with Lean. No mathlib download is required. The local reference run is in verification.txt. GitHub Actions is configured separately.
+| Algorithm | Attempts or selections | Decision calls |
+|---|---:|---:|
+| Deterministic | ≤ B | ≤ (2L + 1)B + 1 |
+| Las Vegas | mean ≤ 32B/3 | mean ≤ 1 + (2L + 3)32B/3 |
 
-For the optional PDF build install `typst==0.15.2` with pip and run `python3 build_paper.py`. Fonts can affect pagination.
+A cap of 32B attempts yields timeout probability at most 1/3. Every completed answer is exact. The development verifies this for the circuit format in the paper, with a fixed-length truth table. It establishes no complexity-class separation.
 
-## What is certified
+## Read the verified statements
 
-Median.lean verifies a mathematical relation on lists of Boolean tables. Theorems start, exactSearch and budget cover existence, correctness and selection count. The complete PH algorithms and their machine costs are human-readable arguments. See AUDIT.md before citing. No external review, DOI or publication is claimed.
+Start at [Median/Main.lean](Median/Main.lean) with `Median.Circuit.mainDet` and `Median.Circuit.mainRandom`. The failure probability and mean query count are limits over all uniform finite seed tapes. [Median/Bounds.lean](Median/Bounds.lean) contains `timeoutMCSP`. The machine calls explicit Boolean predicates, with no assumed counting or sampling oracle. Its formal cost is the number of answers. The quantified-circuit compiler, tape-level time and space bounds, and general circuit-synthesis lower-bound argument are proved on paper only. See the ledger for the exact boundary.
 
-## Release
+## Build
 
-Dmitry Khanukov coordinated the project. Confirm contributors, author approval and licensing before archival release. The AI-assisted draft has no inferred licensing grant. ZENODO.md contains proposed deposit fields. Keep the draft version distinct from any later reviewed release.
+Install elan and Python 3.10 or later. The toolchain selects Lean 4.19.0. The manifest pins mathlib and its dependencies. Allow several GB for the initial dependency cache.
+
+```sh
+lake exe cache get
+bash verify.sh
+```
+
+The script builds the project, runs the axiom report for 137 declarations and checks the manifest before running Python regression tests. To add new declarations, regenerate the report source with `python3 audit.py --generate`. To typeset the PDF use `python3 -m pip install typst==0.15.2` and `python3 build_paper.py`. PDF metadata and fonts can differ across systems.
+
+The reference run is in [verification.txt](verification.txt). Results have not undergone independent peer review. The project is led by Dmitry Khanukov. Mathematical reconstruction, programming and drafting used AI assistance.

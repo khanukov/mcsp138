@@ -74,7 +74,10 @@ for m in range(1,1000):
     for u in range(m,(16*m+14)//15):
         M=(2*u+2)//3
         assert 16*(m//2)<=15*M and 4*(M-1)<3*m
-assert 128*15**80 < 16**80
+assert 2*15**16 <= 16**16
+for L in range(512):
+    t = 128*(L+1)
+    assert 4*(t*L+1)<2**(8*(L+1))
 print("rounding and amplification constants OK")
 
 def block_merge(v, t, width):
