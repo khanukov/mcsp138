@@ -1,0 +1,4 @@
+name = "Median"
+defaultTargets = ["Median"]
+[[lean_lib]]
+name = "Median"

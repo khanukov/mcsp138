@@ -1,0 +1,21 @@
+Build completed successfully.
+'Median.asymmetric' depends on axioms: [propext]
+'Median.replacement' depends on axioms: [propext, Quot.sound]
+'Median.shrink' depends on axioms: [propext, Quot.sound]
+'Median.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.exactSearch' depends on axioms: [propext, Quot.sound]
+'Median.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.firstDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.transLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.existsBalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Median.fairTree' depends on axioms: [propext, Quot.sound]
+'Median.isolationArithmetic' depends on axioms: [propext, Quot.sound]
+stream cases 24024
+L 1 minimum central mass 5/8
+L 2 minimum central mass 5/8
+L 3 minimum central mass 383/1024
+rounding and amplification constants OK
+1024 bits, block width 8, max merges 128 max median selections 9
